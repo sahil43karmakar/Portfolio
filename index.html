@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahil Karmakar — Full Stack Developer</title>
+    <meta name="description"
+        content="Sahil Karmakar — Full Stack Developer specializing in MERN Stack, RESTful APIs, and immersive web experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="FlowingMenu.css">
+    <link rel="stylesheet" href="loader.css">
+</head>
+
+<body>
+    <canvas id="webgl"></canvas>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Rocket Loader -->
+    <div class="loader-wrap" id="loaderWrap">
+        <div class="loader">
+            <span><span></span><span></span><span></span><span></span></span>
+            <div class="base"><span></span>
+                <div class="face"></div>
+            </div>
+        </div>
+        <div class="longfazers">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="loader-brand">SK</div>
+    </div>
+
+    <!-- Floating image that follows cursor on nav hover -->
+    <div class="nav-float-img" id="navFloatImg"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Sahil<span>.</span></div>
+            <div class="nav-right">
+                <!-- Dark/Light toggle -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+                    <span class="theme-icon theme-icon-dark">🌙</span>
+                    <span class="theme-icon theme-icon-light">☀️</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                    <span class="toggle-lines">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="toggle-label">MENU</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Full-screen FlowingMenu Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <nav class="menu" id="flowing-menu"></nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title anim-item">
+                    Hi, I'm <span class="name-highlight">Sahil</span><br>
+                    <span class="typewriter" id="typewriter"></span>
+                </h1>
+                <p class="hero-desc anim-item">Full Stack Developer building scalable MERN applications, integrating LLM
+                    APIs, payment gateways, and cloud deployments that actually work.</p>
+            </div>
+            <div class="hero-spline anim-item">
+                <spline-viewer url="https://prod.spline.design/PyzDhpQ9E5f1E3MT/scene.splinecode"></spline-viewer>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+                <p>scroll</p>
+            </div>
+        </section>
+
+        <!-- Logo Loop -->
+        <section class="logo-loop-section" id="skills-loop" aria-label="Tech Stack">
+            <div class="loop-label">Tech Stack</div>
+            <div class="logo-loop-wrap">
+                <div class="logo-loop-track" id="logoTrack">
+                    <!-- injected by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">01</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-avatar">
+                            <div class="avatar-ring"></div>
+                            <div class="avatar-inner">
+                                <img src="personal.jpeg" alt="Sahil Karmakar" class="profile-img">
+                            </div>
+                        </div>
+                        <div class="about-links">
+                            <!-- <a href="mailto:Sahil43karmakar@gmail.com" class="social-link">✉ Email</a> -->
+                            <a href="https://github.com/sahil43karmakar" target="_blank" class="social-link">⌨
+                                GitHub</a>
+                            <a href="https://linkedin.com" target="_blank" class="social-link">in LinkedIn</a>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <p class="about-lead" data-scroll-reveal>
+                            Hi there! I'm Sahil, a passionate Full Stack Developer constantly exploring the edge of
+                            modern web technologies. My journey into programming evolved into a deep obsession for
+                            building elegant, scalable platforms using the <span class="inline-highlight">MERN
+                                Stack</span>
+                        </p>
+                        <p data-scroll-reveal>
+                            As a Computer Science engineering student at KIIT University, I balance academic rigor with
+                            real-world building. I actively participate in the global developer community—recently
+                            recognized as a <span class="inline-highlight">Super Contributor</span> during Hacktoberfest
+                            2025—and I constantly push my algorithmic limits with over 100+ LeetCode challenges solved.
+                        </p>
+                        <p data-scroll-reveal>
+                            When I'm not optimizing complex REST APIs or crafting interactive Three.js 3D experiences,
+                            you'll find me experimenting with generative AI integration and building tools that make a
+                            genuine impact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section" id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">02</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Languages</h3>
+                        <div class="skill-tags"><span class="tag">C++</span><span class="tag">C</span><span
+                                class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Frontend</h3>
+                        <div class="skill-tags"><span class="tag">React.js</span><span class="tag">HTML5</span><span
+                                class="tag">CSS3</span><span class="tag">Tailwind CSS</span><span class="tag">Redux
+                                Toolkit</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Backend</h3>
+                        <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span
+                                class="tag">REST APIs</span><span class="tag">Middleware</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Databases & ORM</h3>
+                        <div class="skill-tags"><span class="tag">MongoDB</span><span class="tag">MySQL</span><span
+                                class="tag">Drizzle</span><span class="tag">Prisma</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Tools & Cloud</h3>
+                        <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span
+                                class="tag">Postman</span><span class="tag">AWS</span><span
+                                class="tag">Firebase</span><span class="tag">Razorpay</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Core CS</h3>
+                        <div class="skill-tags"><span class="tag">DSA</span><span class="tag">DBMS</span><span
+                                class="tag">OOP</span><span class="tag">OS</span><span class="tag">Computer
+                                Networks</span><span class="tag">Microservices</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">03</span>
+                    <h2 class="section-title">Selected Work</h2>
+                </div>
+                <div class="project-list">
+                    <!-- PrepMate AI -->
+                    <div class="project-item" id="proj1">
+                        <div class="project-visual">
+                            <div class="project-glow"></div>
+                            <div class="project-screen prepmate-screen">
+                                <div class="screen-bar"><span></span><span></span><span></span></div>
+                                <div class="screen-img" style="background-image: url('prep.png');"></div>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-meta"><span class="project-num">01</span><span class="project-type">Full
+                                    Stack · AI</span></div>
+                            <h3>PrepMate AI</h3>
+                            <p class="project-tagline">Technical Interview Simulator</p>
+                            <p class="project-desc" data-scroll-reveal>A scalable full-stack platform using React.js,
+                                Node.js, and Express.js following RESTful architecture for real-time mock interviews.
+                                Features secure Firebase OAuth, LLM-powered evaluation reducing manual effort by 80%,
+                                and Razorpay payment gateway.</p>
+                            <div class="project-tech-list">
+                                <span>React.js</span><span>Node.js</span><span>Express.js</span><span>Firebase
+                                    OAuth</span><span>LLM APIs</span><span>Razorpay</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://interviewai-3.onrender.com/" target="_blank" class="btn btn-primary">🚀
+                                    Live Demo</a>
+                                <a href="https://github.com/sahil43karmakar/interviewAI" target="_blank"
+                                    class="btn btn-outline">⌨ GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ClipNest -->
+                    <div class="project-item reverse" id="proj2">
+                        <div class="project-visual">
+                            <div class="project-glow glow-purple"></div>
+                            <div class="project-screen screen-purple">
+                                <div class="screen-bar"><span></span><span></span><span></span></div>
+                                <div class="screen-content">
+                                    <div class="sc-line w-70"></div>
+                                    <div class="sc-line w-90"></div>
+                                    <div class="sc-block b-purple"></div>
+                                    <div class="sc-line w-50"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-meta"><span class="project-num">02</span><span
+                                    class="project-type">Frontend · State Management</span></div>
+                            <h3>ClipNest</h3>
+                            <p class="project-tagline">Paste Sharing App</p>
+                            <p class="project-desc" data-scroll-reveal>A scalable text-sharing platform built with React
+                                and Redux Toolkit, supporting search, edit, and share functionalities. Improved
+                                performance through centralized state management and a clean, modular architecture.</p>
+                            <div class="project-tech-list"><span>React.js</span><span>Redux Toolkit</span><span>Tailwind
+                                    CSS</span></div>
+                            <div class="project-actions">
+                                <a href="#" class="btn btn-primary">🚀 Live Demo</a>
+                                <a href="https://github.com/sahil43karmakar" target="_blank" class="btn btn-outline">⌨
+                                    GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="education" id="education">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">04</span>
+                    <h2 class="section-title">Education</h2>
+                </div>
+                <div class="edu-timeline">
+                    <!-- KIIT -->
+                    <div class="edu-item">
+                        <div class="edu-year"><span>2023</span>
+                            <div class="edu-line"></div><span>2027</span>
+                        </div>
+                        <div class="edu-content">
+                            <div class="edu-badge-large"><span class="edu-degree-icon">🎓</span></div>
+                            <div class="edu-details">
+                                <span class="edu-type">Bachelor of Technology</span>
+                                <h3>Computer Science &amp; Engineering</h3>
+                                <p class="edu-institution">KIIT University, Bhubaneswar</p>
+                                <div class="edu-meta">
+                                    <span class="edu-meta-pill">📊 CGPA: <strong>8.6</strong></span>
+                                    <span class="edu-meta-pill">📅 2023 – 2027</span>
+                                    <span class="edu-meta-pill">📍 Odisha, India</span>
+                                </div>
+                                <p class="edu-desc">Focused on DSA, DBMS, Operating Systems, Computer Networks, and OOP.
+                                    Actively building full-stack projects alongside coursework.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Aditya Academy -->
+                    <div class="edu-item">
+                        <div class="edu-year"><span>Class</span>
+                            <div class="edu-line"></div><span>12th</span>
+                        </div>
+                        <div class="edu-content">
+                            <div class="edu-badge-large"
+                                style="background:linear-gradient(135deg,rgba(167,139,250,0.1),rgba(249,168,212,0.1));border-color:rgba(167,139,250,0.2)">
+                                <span class="edu-degree-icon">🏫</span>
+                            </div>
+                            <div class="edu-details">
+                                <span class="edu-type">Senior Secondary</span>
+                                <h3>Class XII — Science</h3>
+                                <p class="edu-institution">Aditya Academy Senior Secondary School</p>
+                                <div class="edu-meta">
+                                    <span class="edu-meta-pill">📊 Score: <strong>78%</strong></span>
+                                    <span class="edu-meta-pill">📍 West Bengal, India</span>
+                                </div>
+                                <p class="edu-desc">Completed senior secondary education with a focus on Physics,
+                                    Chemistry, Mathematics, and Computer Science.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="achievements" id="achievements">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">05</span>
+                    <h2 class="section-title">Achievements</h2>
+                </div>
+                <div class="ach-grid">
+                    <div class="ach-card" style="--ach-color:#4ade80">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">🏆</span><span class="ach-platform">LeetCode</span>
+                        </div>
+                        <h3>100+ Problems</h3>
+                        <p>Solved 100+ algorithmic challenges, strengthening DSA from arrays to graphs.</p>
+                        <span class="ach-badge">Solved</span>
+                    </div>
+                    <div class="ach-card" style="--ach-color:#fcd34d">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">🔥</span><span class="ach-platform">LeetCode</span>
+                        </div>
+                        <h3>50-Day Badge</h3>
+                        <p>Maintained a 50-day coding streak — consistency powering up problem-solving.</p>
+                        <span class="ach-badge">Streak</span>
+                    </div>
+                    <div class="ach-card" style="--ach-color:#60a5fa">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">⭐⭐⭐</span><span
+                                class="ach-platform">HackerRank</span></div>
+                        <h3>3-Star C++ Coder</h3>
+                        <p>Achieved 3-star rating in C++ through competitive problem-solving challenges.</p>
+                        <span class="ach-badge">3★ Rated</span>
+                    </div>
+                    <div class="ach-card" style="--ach-color:#a78bfa">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">📜</span><span
+                                class="ach-platform">HackerRank</span></div>
+                        <h3>SQL Certified</h3>
+                        <p>Certified in database querying and optimization by HackerRank.</p>
+                        <span class="ach-badge">Certified</span>
+                    </div>
+                    <div class="ach-card" style="--ach-color:#fb923c">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">🌐</span><span class="ach-platform">GitHub</span>
+                        </div>
+                        <h3>200+ Contributions</h3>
+                        <p>200+ commits across personal projects and open-source collaboration.</p>
+                        <span class="ach-badge">Active</span>
+                    </div>
+                    <div class="ach-card" style="--ach-color:#f87171">
+                        <div class="ach-glow"></div>
+                        <div class="ach-top"><span class="ach-icon">🎃</span><span class="ach-platform">Open
+                                Source</span></div>
+                        <h3>Hacktoberfest 2025</h3>
+                        <p>Earned Super Contributor badge with quality PRs to open-source projects.</p>
+                        <span class="ach-badge">Super Contributor</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-inner">
+                    <div class="section-header">
+                        <span class="section-num">06</span>
+                        <h2 class="section-title">Let's Connect</h2>
+                    </div>
+                    <p class="contact-desc">I'm actively looking for new opportunities. Whether you have a question, a
+                        project idea, or just want to say hi — my inbox is always open!</p>
+                    <a href="mailto:Sahil43karmakar@gmail.com"
+                        class="btn btn-primary btn-large">Sahil43karmakar@gmail.com</a>
+                    <div class="contact-links">
+                        <a href="tel:+916290099743" class="contact-link">📞 +91-6290099743</a>
+                        <a href="mailto:Sahil43karmakar@gmail.com" class="contact-link contact-gmail">📧 Gmail</a>
+                        <a href="https://github.com/sahil43karmakar" target="_blank" class="contact-link">⌨ GitHub</a>
+                        <a href="https://www.linkedin.com/in/sahil-karmakar-a62169364/" target="_blank"
+                            class="contact-link contact-linkedin">in LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Built with 💚 by <strong>Sahil Karmakar</strong> · 2026</p>
+        </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.0/build/spline-viewer.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="module" src="FlowingMenu.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

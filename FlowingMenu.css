@@ -1,0 +1,208 @@
+/* ===== FlowingMenu Section Wrapper ===== */
+.flowing-section {
+    position: relative;
+    padding: 0;
+    min-height: unset;
+    z-index: 10;
+}
+
+.fm-label {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(74, 222, 128, 0.5);
+    padding: 40px 0 16px;
+}
+
+/* ===== Menu Wrap ===== */
+.menu-wrap {
+    background-color: #120F17;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ===== Menu Item ===== */
+.menu__item {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menu__item+.menu__item {
+    border-top: none;
+}
+
+.menu__item-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 5%;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+    user-select: none;
+}
+
+.menu__item-link .item-arrow {
+    font-size: 0.5em;
+    opacity: 0.4;
+    transition: opacity 0.3s, transform 0.3s;
+    flex-shrink: 0;
+}
+
+.menu__item-link .item-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.25em;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    align-self: flex-end;
+    padding-bottom: 0.5em;
+}
+
+.menu__item:hover .menu__item-link .item-arrow {
+    opacity: 1;
+    transform: translateX(6px) rotate(-45deg);
+}
+
+/* ===== Marquee ===== */
+.marquee {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+    /* Start offscreen - JS controls the reveal */
+    transform: translateY(101%);
+}
+
+.marquee__inner-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transform: translateY(-101%);
+}
+
+.marquee__inner {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+}
+
+.marquee__part {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 2rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.marquee__part span {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.marquee__img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Color accent per row */
+.menu__item:nth-child(1) .marquee {
+    background: #4ade80;
+}
+
+.menu__item:nth-child(1) .marquee__part span {
+    color: #120F17;
+}
+
+.menu__item:nth-child(1) .marquee__img {
+    border: 3px solid #120F17;
+}
+
+.menu__item:nth-child(2) .marquee {
+    background: #60a5fa;
+}
+
+.menu__item:nth-child(2) .marquee__part span {
+    color: #120F17;
+}
+
+.menu__item:nth-child(2) .marquee__img {
+    border: 3px solid #120F17;
+}
+
+.menu__item:nth-child(3) .marquee {
+    background: #a78bfa;
+}
+
+.menu__item:nth-child(3) .marquee__part span {
+    color: #120F17;
+}
+
+.menu__item:nth-child(3) .marquee__img {
+    border: 3px solid #120F17;
+}
+
+.menu__item:nth-child(4) .marquee {
+    background: #f9a8d4;
+}
+
+.menu__item:nth-child(4) .marquee__part span {
+    color: #120F17;
+}
+
+.menu__item:nth-child(4) .marquee__img {
+    border: 3px solid #120F17;
+}
+
+.menu__item:nth-child(5) .marquee {
+    background: #fcd34d;
+}
+
+.menu__item:nth-child(5) .marquee__part span {
+    color: #120F17;
+}
+
+.menu__item:nth-child(5) .marquee__img {
+    border: 3px solid #120F17;
+}
